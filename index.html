@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La Odisea · Una travesía interactiva</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Felipa&family=Quantico:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="odisea.css">
+</head>
+
+<body data-escena="troya">
+
+  <!-- Fondos animados: uno por escenario, se funden entre sí -->
+  <div class="fondos" aria-hidden="true">
+    <div class="fondo f-troya is-activo"></div>
+    <div class="fondo f-isla"></div>
+    <div class="fondo f-cueva"></div>
+    <div class="fondo f-mar"></div>
+    <div class="fondo f-sirenas"></div>
+    <div class="fondo f-itaca"></div>
+    <div class="fondo f-final"></div>
+    <div class="olas"></div>
+  </div>
+
+  <!-- Música de fondo para toda la historia (fuera de las escenas: no se reinicia al avanzar) -->
+  <aside class="musica" aria-label="Música de fondo">
+    <p class="musica-etiqueta">Música de la travesía</p>
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/lB3MsSgvAdQ?si=AU9d_BPz_1dCNZdI" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  </aside>
+
+  <main class="pergamino">
+
+    <header class="cabecera">
+      <h1>La Odisea</h1>
+      <p class="subtitulo">El regreso de Odiseo a Ítaca. Vos elegís el rumbo.</p>
+    </header>
+
+    <div class="greca" aria-hidden="true"></div>
+
+    <div id="relato" aria-live="polite">
+
+      <!-- ============ NIVEL 1 · TROYA ============ -->
+      <section class="escena is-activa" id="troya" data-fondo="f-troya">
+        <h2>Las murallas de Troya</h2>
+        <figure class="imagen">
+          <img src="img/troya.jpg" alt="Pintura de una ciudad amurallada en llamas, con humo sobre la costa y un grupo de personas que huye en primer plano." loading="lazy">
+          <figcaption>Troya en llamas, con las naves aguardando en la costa.</figcaption>
+        </figure>
+        <p>Diez años duró el asedio y diez más pesa en el pecho de Odiseo, rey de Ítaca. Troya arde a sus espaldas, apagada ya la última torre. Los dioses, sin embargo, no han olvidado las ofensas de la guerra.</p>
+        <p>Frente a la costa aguardan doce naves y una tripulación cansada que sólo sueña con volver a casa. Penélope y Telémaco esperan al otro lado del mar.</p>
+        <div class="opciones">
+          <button type="button" class="opcion" data-destino="isla"><span class="marca">α</span>Zarpar hacia el oeste</button>
+        </div>
+      </section>
+
+      <!-- ============ NIVEL 2 · ISLA DE LOS CÍCLOPES (BIFURCACIÓN 1) ============ -->
+      <section class="escena" id="isla" data-fondo="f-isla" hidden>
+        <h2>La isla de los cíclopes</h2>
+        <p>Tras varios días de viaje la niebla se abre y aparece una isla verde, poblada de cabras y silencio. En lo alto de un acantilado se distingue la boca oscura de una cueva enorme.</p>
+        <p>La tripulación tiene hambre y los odres de agua están casi vacíos. Odiseo debe decidir cómo tocar tierra.</p>
+        <div class="opciones">
+          <button type="button" class="opcion" data-destino="cueva" data-flag="cueva"><span class="marca">α</span>Subir a la cueva con doce hombres</button>
+          <button type="button" class="opcion" data-destino="orilla"><span class="marca">β</span>Tomar agua en la orilla y volver a las naves</button>
+        </div>
+      </section>
+
+      <!-- ============ NIVEL 3 · LA CUEVA (CONTROL EXPLORATORIO) ============ -->
+      <section class="escena" id="cueva" data-fondo="f-cueva" hidden>
+        <h2>La cueva de Polifemo</h2>
+        <figure class="imagen">
+          <img src="img/cueva.jpg" alt="Interior de una cueva oscura de rocas cubiertas de musgo, con un haz de luz que entra por la bóveda." loading="lazy">
+          <figcaption>La guarida del cíclope, apenas iluminada desde lo alto.</figcaption>
+        </figure>
+        <p>Adentro huele a leche agria y a humo. Antes de que regrese el dueño de la cueva, Odiseo recorre el lugar con la mirada. Examiná los cuatro rincones para armar un plan.</p>
+
+        <div class="explorador" role="group" aria-label="Rincones de la cueva">
+          <button type="button" class="objeto" data-texto="Cestos desbordantes de queso fresco. Los hombres suplican llevárselos y escapar, pero Odiseo quiere ver al dueño: un buen anfitrión debe dar regalos.">Los quesos</button>
+          <button type="button" class="objeto" data-texto="Cientos de ovejas de lana espesa duermen en los corrales. Son grandes y fuertes: un hombre podría colgarse de su vientre sin que nadie lo note.">Los corrales</button>
+          <button type="button" class="objeto" data-texto="Un tronco de olivo verde, tan largo como el mástil de un barco. Afilado y endurecido al fuego, sería un arma terrible.">La estaca de olivo</button>
+          <button type="button" class="objeto" data-texto="El odre de vino oscuro que Marón, sacerdote de Apolo, le regaló a Odiseo. Es tan fuerte que se mezcla con veinte partes de agua.">El odre de vino</button>
+        </div>
+
+        <p class="lectura" id="lectura" tabindex="-1">Tocá un rincón para examinarlo.</p>
+        <p class="progreso" id="progreso">Rincones examinados: 0 de 4</p>
+
+        <div class="opciones">
+          <button type="button" class="opcion" id="btn-vino" data-destino="escape" disabled><span class="marca">α</span>Esperar al cíclope y ofrecerle el vino</button>
+        </div>
+      </section>
+
+      <!-- ============ NIVEL 4 · EL ESCAPE ============ -->
+      <section class="escena" id="escape" data-fondo="f-cueva" hidden>
+        <h2>Nadie</h2>
+        <p>Polifemo regresa, cierra la entrada con una roca y devora a dos de los hombres. Odiseo le ofrece el vino y el gigante, encantado, pregunta su nombre. «Me llamo Nadie», responde el rey.</p>
+        <p>Cuando el cíclope cae ebrio, la estaca ardiente le atraviesa el único ojo. Sus gritos atraen a los vecinos: «¿Quién te hace daño?». «¡Nadie!», aúlla Polifemo, y los demás se van. Al amanecer, los griegos salen colgados bajo las ovejas.</p>
+        <div class="opciones">
+          <button type="button" class="opcion" data-destino="mar"><span class="marca">α</span>Correr a las naves y seguir rumbo</button>
+        </div>
+      </section>
+
+      <!-- RUTA ALTERNATIVA DE LA BIFURCACIÓN 1 -->
+      <section class="escena" id="orilla" data-fondo="f-isla" hidden>
+        <h2>La orilla prudente</h2>
+        <p>Odiseo elige la cautela. Llenan los odres en un arroyo, cazan unas cabras y vuelven a las naves sin cruzarse con nadie. Desde el acantilado, un rugido lejano hace temblar el agua.</p>
+        <p>La tripulación respira aliviada. Sin embargo, el rey sabe que cada senda que no se recorre guarda un secreto que ya no conocerá.</p>
+        <div class="opciones">
+          <button type="button" class="opcion" data-destino="mar"><span class="marca">α</span>Seguir rumbo</button>
+        </div>
+      </section>
+
+      <!-- TRAVESÍA -->
+      <section class="escena" id="mar" data-fondo="f-mar" hidden>
+        <h2>El mar abierto</h2>
+        <p>Pasan las semanas sobre un mar de color vino. Una hechicera los retiene un año en su isla, el Hades les muestra la sombra de los muertos y Tiresias profetiza que Odiseo volverá a casa, pero solo y tarde.</p>
+        <p>Al fin, la nave se acerca a una isla de prados floridos de la que llega un canto dulcísimo: las sirenas.</p>
+        <div class="opciones">
+          <button type="button" class="opcion" data-destino="sirenas"><span class="marca">α</span>Acercarse a la isla</button>
+        </div>
+      </section>
+
+      <!-- ============ NIVEL 5 · LAS SIRENAS (BIFURCACIÓN 2) ============ -->
+      <section class="escena" id="sirenas" data-fondo="f-sirenas" hidden>
+        <h2>El canto de las sirenas</h2>
+        <p>Quien oye ese canto olvida su hogar y se arroja al agua. Los huesos blanquean la costa. Odiseo derrite cera de abejas y debe decidir cómo atravesar el estrecho.</p>
+        <div class="opciones">
+          <button type="button" class="opcion" data-destino="mastil" data-flag="mastil"><span class="marca">α</span>Ordenar que lo aten al mástil y escuchar</button>
+          <button type="button" class="opcion" data-destino="cera"><span class="marca">β</span>Taparse los oídos con cera, como todos</button>
+        </div>
+      </section>
+
+      <section class="escena" id="mastil" data-fondo="f-sirenas" hidden>
+        <h2>Atado al mástil</h2>
+        <p>Los remeros, con los oídos sellados, no oirán nada. Odiseo, atado con cuerdas, escucha una voz que promete saberlo todo. Ruega que lo suelten, grita y se retuerce, pero sus hombres redoblan los nudos y reman con más fuerza.</p>
+        <p>Pasada la isla, el silencio vuelve. Es el único mortal que escuchó a las sirenas y vivió.</p>
+        <div class="opciones">
+          <button type="button" class="opcion" data-destino="itaca"><span class="marca">α</span>Continuar hacia Ítaca</button>
+        </div>
+      </section>
+
+      <section class="escena" id="cera" data-fondo="f-sirenas" hidden>
+        <h2>El silencio de la cera</h2>
+        <p>Nadie a bordo oye nada. La nave se desliza sobre un mar quieto mientras, en la costa, las sirenas cantan para nadie. El camino es seguro, pero el rey nunca sabrá qué prometían.</p>
+        <div class="opciones">
+          <button type="button" class="opcion" data-destino="itaca"><span class="marca">α</span>Continuar hacia Ítaca</button>
+        </div>
+      </section>
+
+      <!-- ============ NIVEL 6 · ÍTACA (BIFURCACIÓN 3) ============ -->
+      <section class="escena" id="itaca" data-fondo="f-itaca" hidden>
+        <h2>Ítaca al amanecer</h2>
+        <figure class="imagen">
+          <img src="img/isla.jpg" alt="Playa de arena clara con rocas oscuras y montañas cubiertas por la niebla." loading="lazy">
+          <figcaption>Las costas de Ítaca, envueltas en bruma matinal.</figcaption>
+        </figure>
+        <p>Veinte años después, Odiseo pisa su isla. Atenea lo disfraza de mendigo anciano. En el palacio, decenas de pretendientes devoran sus bienes y acosan a Penélope, quien prometió elegir esposo a quien logre tensar el arco del rey y disparar a través de doce hachas.</p>
+        <div class="opciones">
+          <button type="button" class="opcion" data-destino="fin-arco"><span class="marca">α</span>Entrar al palacio como mendigo y pedir el arco</button>
+          <button type="button" class="opcion" data-destino="fin-penelope"><span class="marca">β</span>Buscar primero a Penélope y revelarse</button>
+        </div>
+      </section>
+
+      <!-- FINALES -->
+      <section class="escena" id="fin-arco" data-fondo="f-final" hidden>
+        <h2>El arco de Odiseo</h2>
+        <p>Los pretendientes se burlan, pero el mendigo tensa el arco sin esfuerzo y la flecha atraviesa las doce hachas. Se arroja la harapienta capa y el palacio queda en silencio.</p>
+        <p>Penélope todavía duda. Para reconocerlo le pide que mueva el lecho nupcial, que Odiseo mismo construyó sobre un olivo vivo. Solo el rey conoce ese secreto.</p>
+        <p class="epilogo" data-epilogo></p>
+        <div class="opciones">
+          <button type="button" class="opcion" data-reiniciar="true"><span class="marca">α</span>Volver a zarpar desde Troya</button>
+          <button type="button" class="opcion" data-destino="creditos"><span class="marca">β</span>Ver los créditos</button>
+        </div>
+      </section>
+
+      <section class="escena" id="fin-penelope" data-fondo="f-final" hidden>
+        <h2>El reencuentro</h2>
+        <p>Odiseo se presenta ante Penélope antes de ser descubierto. Ella lo estudia en silencio y, con astucia, le ordena a una criada que saque el lecho del dormitorio. «Imposible», responde él, «lo construí sobre un olivo vivo».</p>
+        <p>Entonces ella llora y lo abraza. Juntos urden el plan para recuperar el reino, pues los pretendientes aún no saben quién ha vuelto.</p>
+        <p class="epilogo" data-epilogo></p>
+        <div class="opciones">
+          <button type="button" class="opcion" data-reiniciar="true"><span class="marca">α</span>Volver a zarpar desde Troya</button>
+          <button type="button" class="opcion" data-destino="creditos"><span class="marca">β</span>Ver los créditos</button>
+        </div>
+      </section>
+
+      <!-- ============ CRÉDITOS ============ -->
+      <section class="escena creditos" id="creditos" data-fondo="f-final" hidden>
+        <h2>Créditos y licencias</h2>
+
+        <p><strong>Relato.</strong> Adaptación interactiva libre de la <em>Odisea</em> de Homero, obra de dominio público. Los textos de esta adaptación, el código HTML, CSS y JavaScript, la greca y el cursor de espada en SVG son de creación propia: Guadalupe Gallego Pereyra, 2026.</p>
+
+        <p><strong>Licencia de esta adaptación.</strong> Creative Commons Atribución-CompartirIgual 4.0 Internacional (CC BY-SA 4.0). Se puede copiar, adaptar y redistribuir, citando la autoría y compartiendo las obras derivadas bajo la misma licencia. Esta licencia cubre únicamente los textos, el código y el diseño propios: las imágenes y la música de abajo pertenecen a sus titulares y conservan sus condiciones de uso.</p>
+
+        <p><strong>Imagen «Las murallas de Troya» (troya.jpg).</strong> Pintura de la colección del Spencer Museum of Art. Artista, título de la obra y condiciones de uso: <span class="pendiente">[completar según la ficha del museo]</span>.</p>
+
+        <p><strong>Imagen «La cueva de Polifemo» (cueva.jpg).</strong> Autoría: 1_0r3, colaborador de Adobe Stock. Fuente: Adobe Stock. Licencia: Licencia estándar de Adobe Stock (no es Creative Commons); no se puede redistribuir fuera de los términos de esa licencia.</p>
+
+        <p><strong>Imagen «Ítaca al amanecer» (isla.jpg).</strong> Autoría, fuente y licencia: <span class="pendiente">[completar]</span>.</p>
+
+        <p><strong>Música.</strong> Video de YouTube (identificador lB3MsSgvAdQ), incrustado con el reproductor oficial de YouTube. Título: «La Odisea – Música Ambiental Épica de la Antigua Grecia para Relajarse y Concentrarse». Canal: Symbology Cinematics. Licencia: todos los derechos reservados. El audio no se copia ni se modifica: se reproduce desde YouTube, sujeto a sus términos de servicio.</p>
+
+        <p><strong>Tipografías.</strong> Felipa (títulos) y Quantico (textos), servidas por Google Fonts bajo la licencia SIL Open Font License 1.1.</p>
+
+        <div class="opciones">
+          <a class="opcion enlace-boton" href="https://stock.adobe.com/ar/contributor/211616415/1-0r3?load_type=author&amp;prev_url=detail" target="_blank" rel="noopener"><span class="marca">α</span>Ver el perfil de 1_0r3 en Adobe Stock</a>
+          <a class="opcion enlace-boton" href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener license"><span class="marca">β</span>Leer la licencia CC BY-SA 4.0</a>
+          <button type="button" class="opcion" data-reiniciar="true"><span class="marca">γ</span>Volver a zarpar desde Troya</button>
+        </div>
+      </section>
+
+    </div>
+
+    <div class="greca" aria-hidden="true"></div>
+    <footer class="pie">
+      <p>Adaptación libre de la Odisea de Homero.</p>
+    </footer>
+
+  </main>
+
+  <script>
+    (function () {
+      var estado = { cueva: false, mastil: false };
+      var examinados = new Set();
+      var TOTAL_RINCONES = 4;
+
+      var escenas = document.querySelectorAll('.escena');
+      var fondos = document.querySelectorAll('.fondo');
+      var reducirMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function ir(id) {
+        var destino = document.getElementById(id);
+        if (!destino) return;
+
+        escenas.forEach(function (e) {
+          e.hidden = true;
+          e.classList.remove('is-activa');
+        });
+        destino.hidden = false;
+        destino.classList.add('is-activa');
+
+        var claseFondo = destino.getAttribute('data-fondo');
+        fondos.forEach(function (f) {
+          f.classList.toggle('is-activo', f.classList.contains(claseFondo));
+        });
+        document.body.setAttribute('data-escena', id);
+
+        if (id.indexOf('fin-') === 0) escribirEpilogo(destino);
+
+        window.scrollTo({ top: 0, behavior: reducirMovimiento ? 'auto' : 'smooth' });
+        var titulo = destino.querySelector('h2');
+        titulo.setAttribute('tabindex', '-1');
+        titulo.focus({ preventScroll: true });
+      }
+
+      function escribirEpilogo(seccion) {
+        var texto = 'Tu travesía: ';
+        texto += estado.cueva
+          ? 'enfrentaste a Polifemo con ingenio, aunque su padre Poseidón no lo olvidará. '
+          : 'evitaste a Polifemo y su rencor, aunque nunca sabrás cómo habría terminado ese encuentro. ';
+        texto += estado.mastil
+          ? 'Escuchaste el canto de las sirenas y regresaste con ese recuerdo.'
+          : 'Cruzaste las sirenas en silencio y regresaste sin esa memoria.';
+        seccion.querySelector('[data-epilogo]').textContent = texto;
+      }
+
+      function reiniciar() {
+        estado.cueva = false;
+        estado.mastil = false;
+        examinados.clear();
+        document.querySelectorAll('.objeto').forEach(function (o) {
+          o.classList.remove('examinado');
+          o.setAttribute('aria-pressed', 'false');
+        });
+        document.getElementById('lectura').textContent = 'Tocá un rincón para examinarlo.';
+        document.getElementById('progreso').textContent = 'Rincones examinados: 0 de ' + TOTAL_RINCONES;
+        document.getElementById('btn-vino').disabled = true;
+        ir('troya');
+      }
+
+      // Botones de opción (navegación entre escenas)
+      document.querySelectorAll('.opcion').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (btn.dataset.reiniciar) { reiniciar(); return; }
+          var flag = btn.dataset.flag;
+          if (flag) estado[flag] = true;
+          ir(btn.dataset.destino);
+        });
+      });
+
+      // Control exploratorio de la cueva
+      var lectura = document.getElementById('lectura');
+      var progreso = document.getElementById('progreso');
+      var btnVino = document.getElementById('btn-vino');
+
+      document.querySelectorAll('.objeto').forEach(function (obj, i) {
+        obj.setAttribute('aria-pressed', 'false');
+        obj.addEventListener('click', function () {
+          lectura.textContent = obj.dataset.texto;
+          obj.classList.add('examinado');
+          obj.setAttribute('aria-pressed', 'true');
+          examinados.add(i);
+          progreso.textContent = 'Rincones examinados: ' + examinados.size + ' de ' + TOTAL_RINCONES;
+          if (examinados.size === TOTAL_RINCONES) {
+            btnVino.disabled = false;
+            progreso.textContent += '. El plan está listo.';
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
