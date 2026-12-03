@@ -1,0 +1,469 @@
+/* =========================================================
+   LA ODISEA · Hoja de estilos
+   Paleta: arena #F2DEA2 · mar #8EB6BF · tierra #734924 · terracota #B77E69
+   Tipografía: Felipa (títulos, bold) · Quantico (texto, normal)
+   ========================================================= */
+
+:root {
+  --arena: #F2DEA2;
+  --mar: #8EB6BF;
+  --tierra: #734924;
+  --terracota: #B77E69;
+
+  /* Tonos de apoyo (ni negro ni blanco) */
+  --tinta: #4A2E14;          /* texto: marrón profundo sobre arena */
+  --titulo: #7A2E1E;         /* títulos: terracota oscuro sobre arena */
+  --noche: #3B3A4A;
+  --oro: #D9A441;
+
+  /* Espadas como cursor (el punto activo es la punta, arriba a la izquierda) */
+  --espada: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><path d='M2 2 L6 2 L20 16 L16 20 L2 6 Z' fill='%23C9D3D6' stroke='%23734924' stroke-width='1.3' stroke-linejoin='round'/><path d='M13 22 L22 13 L24.5 15.5 L15.5 24.5 Z' fill='%23B77E69' stroke='%23734924' stroke-width='1.3' stroke-linejoin='round'/><path d='M20 20 L28 28' stroke='%23734924' stroke-width='3.6' stroke-linecap='round'/><circle cx='29' cy='29' r='2' fill='%23F2DEA2' stroke='%23734924' stroke-width='1.2'/></svg>") 2 2, auto;
+  --espada-oro: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><path d='M2 2 L6 2 L20 16 L16 20 L2 6 Z' fill='%23F2DEA2' stroke='%23734924' stroke-width='1.3' stroke-linejoin='round'/><path d='M13 22 L22 13 L24.5 15.5 L15.5 24.5 Z' fill='%23D9A441' stroke='%23734924' stroke-width='1.3' stroke-linejoin='round'/><path d='M20 20 L28 28' stroke='%23734924' stroke-width='3.6' stroke-linecap='round'/><circle cx='29' cy='29' r='2' fill='%23D9A441' stroke='%23734924' stroke-width='1.2'/></svg>") 2 2, pointer;
+
+  /* Greca (meandro griego) */
+  --greca: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='20' viewBox='0 0 28 20'><path d='M0 17 H25 V3 H7 V13 H18 V7' fill='none' stroke='%23734924' stroke-width='2.5' stroke-linecap='square'/></svg>");
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 2rem 1rem 3rem;
+  font-family: "Quantico", "Trebuchet MS", sans-serif;
+  font-weight: 400;
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--tinta);
+  background: var(--tierra);
+  cursor: var(--espada);
+  display: flex;
+  justify-content: center;
+}
+
+/* Todo lo clicable usa la espada dorada */
+button, button:disabled { cursor: var(--espada-oro); }
+button:disabled { cursor: var(--espada); }
+
+/* ---------- Títulos ---------- */
+h1, h2 {
+  font-family: "Felipa", "Palatino Linotype", serif;
+  font-weight: 700;           /* Felipa sólo trae un peso: el navegador genera la negrita */
+  color: var(--titulo);
+  margin: 0;
+  line-height: 1.15;
+}
+
+h1 {
+  font-size: clamp(2.6rem, 8vw, 4.2rem);
+  text-align: center;
+  letter-spacing: 0.04em;
+}
+
+h2 {
+  font-size: clamp(1.7rem, 4.6vw, 2.3rem);
+  margin-bottom: 1rem;
+}
+
+h2:focus { outline: none; }
+
+p { margin: 0 0 1rem; max-width: 62ch; }
+
+/* ---------- Pergamino ---------- */
+.pergamino {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 46rem);
+  padding: 2rem clamp(1.2rem, 5vw, 3rem) 1.5rem;
+  background: rgba(242, 222, 162, 0.93);
+  border: 3px solid var(--tierra);
+  border-radius: 4px;
+  box-shadow:
+    0 0 0 6px rgba(242, 222, 162, 0.35),
+    0 0 0 8px var(--tierra),
+    0 24px 50px rgba(59, 40, 20, 0.45);
+}
+
+.cabecera { padding-bottom: 0.5rem; }
+
+.subtitulo {
+  text-align: center;
+  margin: 0.6rem auto 1rem;
+  color: var(--tierra);
+  font-size: 1.05rem;
+}
+
+.greca {
+  height: 20px;
+  margin: 0.8rem 0 1.4rem;
+  background: var(--greca) repeat-x center;
+}
+
+.pie { text-align: center; }
+.pie p { margin: 0 auto; font-size: 0.85rem; color: var(--tierra); }
+
+/* ---------- Escenas ---------- */
+.escena { animation: entrada 0.7s ease both; }
+.escena[hidden] { display: none; }
+
+@keyframes entrada {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.epilogo {
+  padding: 0.9rem 1.1rem;
+  border-left: 4px solid var(--terracota);
+  background: rgba(142, 182, 191, 0.28);
+  color: var(--tinta);
+}
+
+/* ---------- Botones de opción (no son enlaces dentro del texto) ---------- */
+.opciones {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1.6rem;
+  padding-top: 1.2rem;
+  border-top: 2px dotted var(--terracota);
+}
+
+.opcion {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  width: 100%;
+  padding: 0.85rem 1.1rem;
+  font: inherit;
+  font-size: 1rem;
+  text-align: left;
+  color: var(--arena);
+  background: var(--tierra);
+  border: 2px solid var(--tierra);
+  border-radius: 999px;
+  box-shadow: 0 3px 0 #4d2f14;
+  transition: background 0.25s, color 0.25s, transform 0.15s, box-shadow 0.15s;
+}
+
+.opcion .marca {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  font-family: "Felipa", serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--tierra);
+  background: var(--arena);
+  border-radius: 50%;
+}
+
+.opcion:hover,
+.opcion:focus-visible {
+  background: var(--terracota);
+  color: #3A2210;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 #4d2f14;
+}
+
+.opcion:active { transform: translateY(2px); box-shadow: 0 1px 0 #4d2f14; }
+
+.opcion:disabled {
+  background: #a89466;
+  border-color: #a89466;
+  color: #5b4a2c;
+  box-shadow: none;
+  transform: none;
+}
+.opcion:disabled .marca { background: #d8c58f; color: #7a6a43; }
+
+button:focus-visible {
+  outline: 3px solid var(--mar);
+  outline-offset: 3px;
+}
+
+/* ---------- Control exploratorio (cueva) ---------- */
+.explorador {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.7rem;
+  margin: 1.2rem 0;
+}
+
+.objeto {
+  padding: 1rem 0.8rem;
+  font: inherit;
+  color: var(--tinta);
+  background: rgba(142, 182, 191, 0.45);
+  border: 2px dashed var(--tierra);
+  border-radius: 6px;
+  transition: background 0.2s, transform 0.15s, border-style 0.2s;
+}
+
+.objeto:hover { background: rgba(142, 182, 191, 0.8); transform: scale(1.03); }
+
+.objeto.examinado {
+  background: var(--terracota);
+  border-style: solid;
+  color: #3A2210;
+}
+
+.lectura {
+  min-height: 6.2rem;
+  margin-bottom: 0.4rem;
+  padding: 0.9rem 1.1rem;
+  background: rgba(115, 73, 36, 0.14);
+  border-left: 4px solid var(--tierra);
+  font-style: italic;
+}
+.lectura:focus { outline: none; }
+
+.progreso {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--tierra);
+}
+
+/* =========================================================
+   FONDOS ANIMADOS (uno por escenario, se funden entre sí)
+   ========================================================= */
+.fondos {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: var(--tierra);
+}
+
+.fondo {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.6s ease;
+  background-size: 300% 300%;
+}
+.fondo.is-activo { opacity: 1; }
+
+/* Troya: atardecer sobre las ruinas */
+.f-troya {
+  background-image: linear-gradient(160deg, #B77E69, #D9A441, #F2DEA2, #B77E69, #734924);
+  animation: deriva 22s ease-in-out infinite alternate;
+}
+.f-troya::after {
+  content: "";
+  position: absolute;
+  left: 50%; bottom: -12%;
+  width: 55vmin; height: 55vmin;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(242,222,162,0.95), rgba(217,164,65,0.4) 55%, transparent 70%);
+  animation: sol 9s ease-in-out infinite alternate;
+}
+
+/* Isla de los cíclopes: verde-azulado, cielo bajo */
+.f-isla {
+  background-image: linear-gradient(200deg, #8EB6BF, #A9BF9C, #734924, #8EB6BF);
+  animation: deriva 18s ease-in-out infinite alternate;
+}
+
+/* Cueva: oscuridad cálida con luz de fuego */
+.f-cueva {
+  background-image: linear-gradient(180deg, #3b2412, #5a3719, #734924, #3b2412);
+  animation: deriva 26s ease-in-out infinite alternate;
+}
+.f-cueva::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 25% 80%, rgba(217,164,65,0.55), transparent 38%),
+    radial-gradient(circle at 78% 85%, rgba(183,126,105,0.5), transparent 34%);
+  animation: fuego 2.6s ease-in-out infinite alternate;
+}
+
+/* Mar abierto */
+.f-mar {
+  background-image: linear-gradient(170deg, #6e9aa5, #8EB6BF, #F2DEA2, #8EB6BF, #5f8691);
+  animation: deriva 16s ease-in-out infinite alternate;
+}
+
+/* Sirenas: mar nocturno y brillos */
+.f-sirenas {
+  background-image: linear-gradient(190deg, #3d5560, #5f8691, #8EB6BF, #6b5a7a, #3d5560);
+  animation: deriva 14s ease-in-out infinite alternate;
+}
+.f-sirenas::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(242,222,162,0.55) 0 2px, transparent 3px),
+    radial-gradient(circle at 70% 18%, rgba(242,222,162,0.5) 0 2px, transparent 3px),
+    radial-gradient(circle at 85% 55%, rgba(242,222,162,0.45) 0 2px, transparent 3px),
+    radial-gradient(circle at 40% 62%, rgba(242,222,162,0.4) 0 2px, transparent 3px);
+  animation: titilar 3.2s ease-in-out infinite alternate;
+}
+
+/* Ítaca: amanecer */
+.f-itaca {
+  background-image: linear-gradient(180deg, #8EB6BF, #F2DEA2, #B77E69, #8EB6BF);
+  animation: deriva 20s ease-in-out infinite alternate;
+}
+
+/* Final: luz dorada */
+.f-final {
+  background-image: linear-gradient(135deg, #D9A441, #F2DEA2, #B77E69, #8EB6BF, #D9A441);
+  animation: deriva 12s ease-in-out infinite alternate;
+}
+.f-final::after {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  background: repeating-conic-gradient(from 0deg at 50% 50%, rgba(242,222,162,0.22) 0 8deg, transparent 8deg 20deg);
+  animation: girar 90s linear infinite;
+}
+
+/* Olas: sólo en escenarios marítimos */
+.olas {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 90px;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='60' viewBox='0 0 200 60'><path d='M0 30 Q 25 6 50 30 T 100 30 T 150 30 T 200 30 V60 H0 Z' fill='%238EB6BF' fill-opacity='0.6'/></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='60' viewBox='0 0 140 60'><path d='M0 34 Q 17 14 35 34 T 70 34 T 105 34 T 140 34 V60 H0 Z' fill='%23734924' fill-opacity='0.35'/></svg>");
+  background-repeat: repeat-x;
+  background-position: 0 bottom, 0 bottom;
+  background-size: 200px 60px, 140px 60px;
+  animation: olas 9s linear infinite;
+}
+
+body[data-escena="isla"] .olas,
+body[data-escena="orilla"] .olas,
+body[data-escena="mar"] .olas,
+body[data-escena="sirenas"] .olas,
+body[data-escena="mastil"] .olas,
+body[data-escena="cera"] .olas,
+body[data-escena="itaca"] .olas { opacity: 1; }
+
+/* ---------- Animaciones ---------- */
+@keyframes deriva {
+  from { background-position: 0% 0%; }
+  to   { background-position: 100% 100%; }
+}
+@keyframes sol {
+  from { transform: translateX(-50%) translateY(6%) scale(0.95); }
+  to   { transform: translateX(-50%) translateY(-4%) scale(1.06); }
+}
+@keyframes fuego {
+  0%   { opacity: 0.6; }
+  35%  { opacity: 1; }
+  60%  { opacity: 0.75; }
+  100% { opacity: 0.95; }
+}
+@keyframes titilar {
+  from { opacity: 0.3; }
+  to   { opacity: 1; }
+}
+@keyframes girar {
+  to { transform: rotate(360deg); }
+}
+@keyframes olas {
+  from { background-position: 0 bottom, 0 bottom; }
+  to   { background-position: 200px bottom, -140px bottom; }
+}
+
+/* ---------- Adaptación a pantallas chicas ---------- */
+@media (max-width: 520px) {
+  body { padding: 1rem 0.6rem 2rem; font-size: 1rem; }
+  .explorador { grid-template-columns: 1fr; }
+}
+
+/* ---------- Accesibilidad: menos movimiento ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  html { scroll-behavior: auto; }
+}
+
+/* =========================================================
+   IMÁGENES, REPRODUCTOR Y CRÉDITOS
+   ========================================================= */
+.imagen {
+  margin: 0 0 1.3rem;
+  padding: 6px;
+  background: var(--arena);
+  border: 3px solid var(--tierra);
+  box-shadow: 0 0 0 3px rgba(183, 126, 105, 0.55), 0 8px 18px rgba(59, 40, 20, 0.3);
+}
+.imagen img {
+  display: block;
+  width: 100%;
+  height: clamp(180px, 38vw, 320px);
+  object-fit: cover;
+  border: 1px solid var(--tierra);
+}
+.imagen figcaption {
+  margin-top: 0.45rem;
+  font-size: 0.85rem;
+  font-style: italic;
+  text-align: center;
+  color: var(--tierra);
+}
+
+/* Reproductor de música: fijo en una esquina, no se reinicia al cambiar de escena */
+.musica {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  z-index: 5;
+  width: 230px;
+  padding: 8px 8px 6px;
+  background: rgba(242, 222, 162, 0.95);
+  border: 3px solid var(--tierra);
+  box-shadow: 0 0 0 3px rgba(183, 126, 105, 0.55), 0 8px 18px rgba(59, 40, 20, 0.4);
+}
+.musica-etiqueta {
+  margin: 0 0 5px;
+  font-size: 0.78rem;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--tierra);
+}
+.musica iframe {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+
+/* Créditos */
+.creditos p { max-width: 64ch; }
+.creditos strong {
+  font-family: "Felipa", serif;
+  font-weight: 700;
+  color: var(--titulo);
+}
+.pendiente {
+  padding: 0 0.35em;
+  background: rgba(183, 126, 105, 0.35);
+  border-bottom: 2px dotted var(--titulo);
+}
+.enlace-boton {
+  text-decoration: none;
+  cursor: var(--espada-oro);
+}
+
+@media (max-width: 700px) {
+  .musica { width: 150px; right: 8px; bottom: 8px; padding: 5px 5px 4px; }
+  .musica-etiqueta { font-size: 0.68rem; }
+  .pergamino { margin-bottom: 120px; }
+}
